@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17121f">
+<title>For Rai — a little something</title>
+<meta name="description" content="A little corner of the internet made for Rai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f6eee8;--muted:#b9aab7;--bg:#17121f;--plum:#302137;--rose:#e7a9a9;--gold:#e6c99a;--line:rgba(246,238,232,.15);--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',sans-serif;--mono:'DM Mono',monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 12% 15%,rgba(111,69,104,.22),transparent 38%),radial-gradient(ellipse at 88% 55%,rgba(137,83,87,.14),transparent 35%),linear-gradient(135deg,#17121f,#1d1724 55%,#17121f)}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}.grain{position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E")}
+.topbar{position:fixed;z-index:20;top:0;left:0;right:0;padding:20px clamp(20px,5vw,72px);display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,rgba(23,18,31,.92),transparent);backdrop-filter:blur(8px)}.brand{font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}.topbar nav{display:flex;gap:26px}.topbar nav a{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);transition:color .2s}.topbar nav a:hover{color:var(--ink)}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:130px 22px 90px;position:relative;isolation:isolate}.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(231,169,169,.16);border-radius:50%;width:min(68vw,720px);aspect-ratio:1;z-index:-1;animation:orbit 42s linear infinite}.hero:after{width:min(82vw,900px);border-style:dashed;opacity:.45;animation-direction:reverse}@keyframes orbit{to{transform:rotate(360deg)}}.hero-inner{max-width:850px}.eyebrow{font:11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}.hero h1{font:500 clamp(68px,13vw,158px)/.94 var(--serif);letter-spacing:-.065em;margin:25px 0 22px}.hero h1 em{color:var(--rose);font-weight:500}.hero-copy{max-width:490px;margin:0 auto;color:#c8b9c2;font-size:15px;line-height:1.8}.scroll-cue{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font:10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px}.scroll-cue:after{content:"";height:34px;width:1px;background:linear-gradient(var(--rose),transparent);position:absolute;top:25px;left:50%}
+.stamp{position:absolute;color:var(--gold);font:10px var(--mono);letter-spacing:.1em;border:1px solid rgba(230,201,154,.45);padding:10px 13px;transform:rotate(-9deg);right:clamp(22px,10vw,150px);top:26%;border-radius:50%}.spark{position:absolute;color:var(--rose);font-size:22px;opacity:.7}.s1{left:15%;top:31%}.s2{right:17%;bottom:26%;font-size:14px}
+.section{padding:120px clamp(22px,9vw,140px);position:relative}.section-head{display:flex;align-items:baseline;gap:18px;margin-bottom:48px}.number{font:11px var(--mono);color:var(--rose);letter-spacing:.12em}.section h2{font:500 clamp(38px,6vw,68px)/1.04 var(--serif);letter-spacing:-.04em;margin:0}.section-intro{max-width:540px;color:var(--muted);line-height:1.8;font-size:14px;margin:18px 0 0}.rule{height:1px;background:var(--line);margin:0 clamp(22px,9vw,140px)}
+.note-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.note{min-height:220px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));padding:26px;position:relative;transition:transform .3s,border-color .3s}.note:hover{transform:translateY(-6px);border-color:rgba(231,169,169,.5)}.note:after{content:"✳";position:absolute;right:22px;top:18px;color:var(--rose);font-size:17px;opacity:.8}.note small{font:10px var(--mono);letter-spacing:.15em;color:var(--gold);text-transform:uppercase}.note h3{font:500 25px var(--serif);margin:27px 0 10px}.note p{font-size:13px;line-height:1.75;color:var(--muted);margin:0}
+.wrap{max-width:1060px;margin:auto}.wrapped{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}.vinyl{width:min(100%,350px);aspect-ratio:1;border-radius:50%;margin:auto;position:relative;background:repeating-radial-gradient(circle,#28202d 0 2px,#17121f 3px 5px);box-shadow:0 25px 70px #08060c80;display:grid;place-items:center;animation:spin 22s linear infinite}.vinyl:before{content:"";position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle,#e7a9a9 0 3%,#8c596b 4% 45%,#302137 46%);border:5px solid #17121f}.vinyl:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#17121f;z-index:1}@keyframes spin{to{transform:rotate(360deg)}}.age-label{font:10px var(--mono);letter-spacing:.17em;color:var(--rose);text-transform:uppercase}.age-number{font:500 clamp(90px,14vw,170px)/.9 var(--serif);color:var(--gold);letter-spacing:-.08em;margin:12px 0}.age-caption{font:italic 22px var(--serif);color:var(--ink)}.age-text{font-size:14px;color:var(--muted);line-height:1.8;max-width:440px}.age-sticker{display:inline-block;border:1px solid rgba(230,201,154,.4);padding:9px 12px;font:10px var(--mono);letter-spacing:.1em;color:var(--gold);margin-top:16px;transform:rotate(-2deg)}
+.manami{background:linear-gradient(115deg,rgba(81,52,79,.45),rgba(81,52,79,.06));border:1px solid var(--line);padding:clamp(28px,6vw,65px);display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}.manami h2{font:italic 500 clamp(42px,7vw,82px) var(--serif);margin:10px 0}.manami p{max-width:520px;color:var(--muted);line-height:1.8;font-size:14px}.old-tag{font:10px var(--mono);color:var(--gold);letter-spacing:.14em;text-transform:uppercase}.seal{width:120px;height:120px;border:1px solid rgba(230,201,154,.55);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:10px var(--mono);text-align:center;line-height:1.7;transform:rotate(12deg)}
+.pullquote{text-align:center;padding:130px 24px}.pullquote p{max-width:820px;margin:0 auto;font:italic 500 clamp(30px,5vw,58px)/1.25 var(--serif);color:#ead9d5}.pullquote span{display:block;margin-top:28px;color:var(--rose);font:10px var(--mono);letter-spacing:.2em;text-transform:uppercase}
+.letter-wrap{max-width:760px;margin:auto}.letter{background:#eee1d2;color:#352a31;padding:clamp(30px,7vw,76px);position:relative;box-shadow:16px 20px 0 rgba(231,169,169,.12);transform:rotate(-.7deg)}.letter:before{content:"";position:absolute;inset:12px;border:1px solid rgba(53,42,49,.18);pointer-events:none}.letter .to{font:italic 22px var(--serif);color:#88596b}.letter h2{font:500 clamp(36px,5vw,54px)/1.05 var(--serif);margin:22px 0;color:#352a31}.letter p{font:15px/1.95 var(--sans);color:#554650;max-width:590px}.signature{font:italic 26px var(--serif);margin-top:35px;color:#88596b}.letter .postscript{font:12px var(--mono);color:#967d83;margin-top:30px}
+.last{min-height:80vh;display:grid;place-items:center;text-align:center;padding:100px 22px}.last h2{font:500 clamp(42px,8vw,94px)/1.04 var(--serif);letter-spacing:-.05em;max-width:850px;margin:20px auto}.last h2 em{color:var(--rose)}.last p{color:var(--muted);font-size:14px;line-height:1.8}.cta{display:inline-flex;align-items:center;gap:14px;border:1px solid rgba(230,201,154,.55);padding:15px 21px;margin-top:22px;background:transparent;color:var(--gold);font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase;cursor:pointer;transition:.25s}.cta:hover{background:var(--gold);color:#211a24;transform:translateY(-3px)}.footer{padding:25px;text-align:center;border-top:1px solid var(--line);font:10px var(--mono);letter-spacing:.12em;color:#887b89}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:translateY(0)}.modal{position:fixed;inset:0;background:rgba(9,6,12,.8);backdrop-filter:blur(12px);display:grid;place-items:center;padding:20px;z-index:50;opacity:0;pointer-events:none;transition:opacity .3s}.modal.open{opacity:1;pointer-events:auto}.modal-card{max-width:520px;width:100%;background:#eee1d2;color:#352a31;padding:45px;text-align:center;transform:translateY(15px);transition:transform .3s}.modal.open .modal-card{transform:translateY(0)}.modal-card .big{font:500 48px var(--serif);margin:10px}.modal-card p{line-height:1.8;color:#65545d}.close{border:0;background:none;color:#88596b;cursor:pointer;font:11px var(--mono);letter-spacing:.1em;margin-top:18px}
+.confetti{position:fixed;top:-20px;width:7px;height:12px;z-index:60;pointer-events:none;animation:fall 3.5s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@media(max-width:760px){.topbar nav{gap:13px}.topbar nav a{font-size:9px}.brand{font-size:9px}.stamp{top:19%;right:8%;font-size:8px}.note-grid{grid-template-columns:1fr}.note{min-height:175px}.wrapped{grid-template-columns:1fr;gap:42px;text-align:center}.age-text{margin:auto}.vinyl{width:230px}.manami{grid-template-columns:1fr}.seal{width:90px;height:90px}.section{padding-top:85px;padding-bottom:85px}.section-head{margin-bottom:32px}.letter{transform:none}.letter p{font-size:14px}.hero:before{width:90vw}.hero:after{width:105vw}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<header class="topbar"><a class="brand" href="#top">A small universe / 01</a><nav><a href="#notes">The good bits</a><a href="#wrapped">82??</a><a href="#letter">A note</a></nav></header>
+<main id="top">
+<section class="hero">
+<div class="stamp">MADE WITH<br>QUESTIONABLE<br>AMOUNTS OF LOVE</div><span class="spark s1">✳</span><span class="spark s2">✧</span>
+<div class="hero-inner"><div class="eyebrow">A little corner of the internet, reserved for</div><h1>Rai<em>.</em></h1><p class="hero-copy">Some people make the world a little less ordinary just by being in it. This page is a small attempt to explain that one person is you.</p></div>
+<div class="scroll-cue">there's more, obviously</div>
+</section>
+<div class="rule"></div>
+<section class="section" id="notes"><div class="wrap">
+<div class="section-head reveal"><span class="number">01 / THE SUBJECT</span><h2>The Rai phenomenon.</h2></div>
+<p class="section-intro reveal">A rare and mildly chaotic occurrence. Known to turn a normal conversation into something that somehow lasts much longer than planned — and is somehow never boring.</p>
+<div class="note-grid" style="margin-top:42px">
+<article class="note reveal"><small>01 — the personality</small><h3>Effortlessly interesting.</h3><p>You have this way of making even the most random conversation engaging. It is a talent, honestly. Some of us are still trying to figure out how you do it.</p></article>
+<article class="note reveal"><small>02 — the energy</small><h3>Certified dustu.</h3><p>“The dustu laal baccha.” A title of great importance, absolutely no official recognition, and a lifetime appointment.</p></article>
+<article class="note reveal"><small>03 — the effect</small><h3>Good company.</h3><p>There are people you talk to because you have something to say. And then there are people you talk to because talking to them is the good part.</p></article>
+</div></div></section>
+<div class="rule"></div>
+<section class="section" id="wrapped"><div class="wrap wrapped">
+<div class="vinyl reveal" aria-label="Decorative vinyl record"></div>
+<div class="reveal"><div class="age-label">The completely legitimate Rai listening report</div><div class="age-number">82</div><div class="age-caption">Listening age. EIGHTY-TWO.</div><p class="age-text">Spotify Wrapped really looked at your music taste and decided you have already lived several lifetimes. We respect the wisdom. We fear the playlist. We will not be taking questions.</p><span class="age-sticker">GRANDMA ENERGY / PREMIUM TIER</span></div>
+</div></section>
+<div class="rule"></div>
+<section class="section"><div class="wrap">
+<div class="manami reveal"><div><div class="old-tag">A tiny entry from the archives</div><h2>Manami.</h2><p>Before Rai, there was Manami. Different chapter, same main character energy. Some names become old usernames; some become lore. This one gets to be both.</p></div><div class="seal">THE<br>ORIGINAL<br>LORE<br>✳</div></div>
+</div></section>
+<section class="pullquote reveal"><p>“You make conversations feel like somewhere worth staying.”</p><span>one of the things worth celebrating</span></section>
+<div class="rule"></div>
+<section class="section" id="letter"><div class="letter-wrap reveal"><div class="letter">
+<div class="to">Dear Rai,</div><h2>On being you.</h2>
+<p>Happy birthday, you absolute menace.</p>
+<p>I hope you know that your personality is genuinely one of your best things. You have a way of making conversations interesting and making even the most random topics feel worth talking about. That kind of presence is rare, and I hope you never underestimate it.</p>
+<p>Keep being curious, keep being wonderfully you, keep bringing your particular brand of chaos wherever you go. I hope this year gives you plenty of reasons to laugh, people who make you feel appreciated, and moments that you'll want to keep forever.</p>
+<p>And yes, I am still not over the listening age of 82. Some mysteries are bigger than us.</p>
+<div class="signature">With lots of affection ♡</div><div class="postscript">P.S. the dustu laal baccha allegations remain undefeated.</div>
+</div></div></section>
+<section class="last"><div class="reveal"><div class="eyebrow">A toast to the next chapter</div><h2>Stay exactly this <em>unforgettable.</em></h2><p>More stories. More laughs. More conversations that go absolutely nowhere and somehow everywhere.</p><button class="cta" id="toast">Open your birthday toast <span>↗</span></button></div></section>
+</main>
+<footer class="footer">A LITTLE WEBSITE FOR RAI · MADE WITH CARE, NOT INSTAGRAM STALKING.</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-card"><div class="eyebrow" style="color:#88596b">ONE LAST THING</div><div class="big" id="modal-title">Here's to you.</div><p>here's to many more Bhat boka and trash talking. ♡</p><button class="close" id="close">CLOSE THIS VERY IMPORTANT MESSAGE ✕</button></div></div>
+<script>
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const modal=document.getElementById('modal');
+document.getElementById('toast').addEventListener('click',()=>{modal.classList.add('open');celebrate()});
+document.getElementById('close').addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+function celebrate(){const colors=['#e7a9a9','#e6c99a','#c9a5c8','#f4e8df'];for(let i=0;i<55;i++){const bit=document.createElement('i');bit.className='confetti';bit.style.left=Math.random()*100+'vw';bit.style.background=colors[i%colors.length];bit.style.animationDelay=Math.random()*.8+'s';bit.style.transform='rotate('+Math.random()*180+'deg)';document.body.appendChild(bit);setTimeout(()=>bit.remove(),4500)}}
+</script>
+</body>
+</html>
