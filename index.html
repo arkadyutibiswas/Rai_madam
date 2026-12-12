@@ -32,6 +32,74 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}.grain{po
 .confetti{position:fixed;top:-20px;width:7px;height:12px;z-index:60;pointer-events:none;animation:fall 3.5s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
 @media(max-width:760px){.topbar nav{gap:13px}.topbar nav a{font-size:9px}.brand{font-size:9px}.stamp{top:19%;right:8%;font-size:8px}.note-grid{grid-template-columns:1fr}.note{min-height:175px}.wrapped{grid-template-columns:1fr;gap:42px;text-align:center}.age-text{margin:auto}.vinyl{width:230px}.manami{grid-template-columns:1fr}.seal{width:90px;height:90px}.section{padding-top:85px;padding-bottom:85px}.section-head{margin-bottom:32px}.letter{transform:none}.letter p{font-size:14px}.hero:before{width:90vw}.hero:after{width:105vw}.pullquote:before{left:8%}.pullquote:after{right:8%}}
 @media(max-width:420px){.topbar{padding:17px 15px}.topbar nav{gap:9px}.topbar nav a{font-size:8px;letter-spacing:.06em}.brand{font-size:8px;letter-spacing:.1em}.stamp{top:17%;right:5%;padding:7px;font-size:7px}.hero h1{font-size:76px}}
+
+/* Phone-first finishing: generous tap targets, clean spacing and lighter effects. */
+@media(max-width:600px){
+  html{scroll-padding-top:68px}
+  .topbar{padding:13px 15px;gap:10px;min-height:54px}
+  .brand{font-size:8px;letter-spacing:.08em;white-space:nowrap}
+  .topbar nav{gap:clamp(8px,2.8vw,14px);align-items:center}
+  .topbar nav a{font-size:8px;letter-spacing:.045em;white-space:nowrap;padding:8px 0}
+  .hero{min-height:94svh;padding:112px 22px 90px}
+  .hero-inner{width:100%;max-width:520px}
+  .hero h1{font-size:clamp(76px,20vw,108px);margin:22px 0 18px}
+  .hero-copy{font-size:14px;line-height:1.75;max-width:340px}
+  .eyebrow{font-size:9px;letter-spacing:.14em}
+  .stamp{top:100px;right:16px;font-size:7px;padding:7px 9px}
+  .spark.s1{left:8%;top:27%}.spark.s2{right:9%;bottom:24%}
+  .scroll-cue{bottom:27px;font-size:9px}
+  .section{padding:76px 20px}
+  .section-head{gap:10px;flex-wrap:wrap;margin-bottom:25px}
+  .section h2{font-size:clamp(36px,10vw,48px)}
+  .section-intro{font-size:13px;line-height:1.75;margin-top:14px}
+  .note-grid{gap:11px;margin-top:28px!important}
+  .note{min-height:0;padding:23px 21px}
+  .note h3{font-size:24px;margin:22px 0 9px}
+  .note p{font-size:13px}
+  .wrapped{gap:32px}
+  .vinyl{width:min(62vw,230px)}
+  .age-number{font-size:clamp(104px,30vw,142px)}
+  .age-caption{font-size:20px}
+  .age-text{font-size:13px}
+  .manami{padding:27px 22px;gap:22px}
+  .manami h2{font-size:54px}
+  .manami p{font-size:13px}
+  .seal{justify-self:start}
+  .pullquote{padding:90px 25px}
+  .pullquote p{font-size:clamp(30px,8vw,42px)}
+  .letter{padding:34px 25px;box-shadow:8px 10px 0 rgba(231,169,169,.12)}
+  .letter:before{inset:8px}
+  .letter h2{font-size:39px}
+  .letter p{font-size:13px;line-height:1.85}
+  .last{min-height:68svh;padding:85px 23px}
+  .last h2{font-size:clamp(43px,11vw,60px)}
+  .last p{font-size:13px;max-width:330px;margin:0 auto}
+  .cta{min-height:48px;padding:14px 17px;font-size:9px}
+  .modal{padding:16px}
+  .modal-card{padding:34px 23px}
+  .modal-card .big{font-size:42px}
+  .modal-card p{font-size:14px}
+  .close{min-height:44px;padding:10px}
+  .footer{font-size:8px;letter-spacing:.08em;padding:22px 14px}
+}
+@media(max-width:360px){
+  .topbar{padding:12px 11px}
+  .brand{font-size:7px}
+  .topbar nav{gap:7px}
+  .topbar nav a{font-size:7px}
+  .stamp{right:10px}
+  .hero-copy{font-size:13px}
+  .section{padding-left:17px;padding-right:17px}
+  .letter{padding:30px 20px}
+}
+/* Phones use touch rather than hover; avoid sticky hover states and expensive tilt effects. */
+@media(hover:none){
+  .note:hover{transform:none}
+  .vinyl:hover{filter:none}
+  .letter:hover{transform:none}
+  .cta:hover{transform:none}
+}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#sky{display:none}}
 </style>
 </head>
@@ -83,9 +151,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}.grain{po
   let w=0,h=0,dpr=1,confetti=[],balloons=[],lights=[],last=0;
   const rand=(a,b)=>a+Math.random()*(b-a);
   const resize=()=>{
-    dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;
+    dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;
     canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
-    confetti=Array.from({length:Math.min(115,Math.floor(w*h/8500))},()=>({x:rand(0,w),y:rand(0,h),size:rand(2,5),speed:rand(.25,.8),drift:rand(-.35,.35),rot:rand(0,6.28),spin:rand(-.025,.025),hue:[342,28,44,280][Math.floor(rand(0,4))],alpha:rand(.35,.8)}));
+    confetti=Array.from({length:Math.min(w<600?62:115,Math.floor(w*h/8500))},()=>({x:rand(0,w),y:rand(0,h),size:rand(2,5),speed:rand(.25,.8),drift:rand(-.35,.35),rot:rand(0,6.28),spin:rand(-.025,.025),hue:[342,28,44,280][Math.floor(rand(0,4))],alpha:rand(.35,.8)}));
     balloons=Array.from({length:Math.max(5,Math.floor(w/180))},()=>({x:rand(20,w-20),y:rand(0,h),r:rand(12,22),speed:rand(.18,.42),sway:rand(0,6.28),hue:[342,18,42,280][Math.floor(rand(0,4))]}));
     lights=Array.from({length:18},(_,i)=>({x:(i+.5)*w/18,y:rand(12,75),phase:rand(0,6.28),hue:[342,42,280,18][i%4]}));
   };
