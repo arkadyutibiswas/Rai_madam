@@ -28,12 +28,53 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}.grain{po
 .pullquote{text-align:center;padding:130px 24px;position:relative}.pullquote:before,.pullquote:after{content:"✳";position:absolute;color:rgba(231,169,169,.38);font-size:25px;animation:twinkle 4s infinite}.pullquote:before{left:18%;top:30%}.pullquote:after{right:18%;bottom:25%;animation-delay:1s}.pullquote p{max-width:820px;margin:0 auto;font:italic 500 clamp(30px,5vw,58px)/1.25 var(--serif);color:#ead9d5}.pullquote span{display:block;margin-top:28px;color:var(--rose);font:10px var(--mono);letter-spacing:.2em;text-transform:uppercase}
 .letter-wrap{max-width:760px;margin:auto}.letter{background:#eee1d2;color:#352a31;padding:clamp(30px,7vw,76px);position:relative;box-shadow:16px 20px 0 rgba(231,169,169,.12);transform:rotate(-.7deg);transition:transform .4s}.letter:hover{transform:rotate(0) translateY(-4px)}.letter:before{content:"";position:absolute;inset:12px;border:1px solid rgba(53,42,49,.18);pointer-events:none}.letter .to{font:italic 22px var(--serif);color:#88596b}.letter h2{font:500 clamp(36px,5vw,54px)/1.05 var(--serif);margin:22px 0;color:#352a31}.letter p{font:15px/1.95 var(--sans);color:#554650;max-width:590px}.signature{font:italic 26px var(--serif);margin-top:35px;color:#88596b}.letter .postscript{font:12px var(--mono);color:#967d83;margin-top:30px}
 .last{min-height:80vh;display:grid;place-items:center;text-align:center;padding:100px 22px;position:relative;overflow:hidden}.last:before{content:"";position:absolute;width:min(70vw,650px);aspect-ratio:1;border:1px solid rgba(231,169,169,.12);border-radius:50%;box-shadow:0 0 0 35px rgba(231,169,169,.018),0 0 0 75px rgba(231,169,169,.012);animation:orbit 65s linear infinite}.last>div{position:relative}.last h2{font:500 clamp(42px,8vw,94px)/1.04 var(--serif);letter-spacing:-.05em;max-width:850px;margin:20px auto}.last h2 em{color:var(--rose)}.last p{color:var(--muted);font-size:14px;line-height:1.8}.cta{display:inline-flex;align-items:center;gap:14px;border:1px solid rgba(230,201,154,.55);padding:15px 21px;margin-top:22px;background:transparent;color:var(--gold);font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase;cursor:pointer;transition:.25s;position:relative;overflow:hidden}.cta:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.15),transparent 80%);transform:translateX(-120%);transition:transform .7s}.cta:hover:before{transform:translateX(120%)}.cta:hover{background:var(--gold);color:#211a24;transform:translateY(-3px)}.footer{padding:25px;text-align:center;border-top:1px solid var(--line);font:10px var(--mono);letter-spacing:.12em;color:#887b89}
+/* Three small interactive surprises, designed to feel native to the birthday page. */
+.gift-section{padding:82px 22px 90px;text-align:center;position:relative;overflow:hidden}
+.gift-inner{max-width:650px;margin:auto;border:1px solid rgba(230,201,154,.25);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012));padding:clamp(30px,6vw,58px) 24px;position:relative}
+.gift-inner:before,.gift-inner:after{content:"✦";position:absolute;color:rgba(230,201,154,.55);font-size:18px}.gift-inner:before{top:18px;left:20px}.gift-inner:after{right:20px;bottom:18px}
+.gift-inner h2,.envelope-intro h2{font:500 clamp(34px,5vw,52px)/1.1 var(--serif);margin:17px 0 10px;letter-spacing:-.035em}
+.gift-inner>p,.envelope-intro p{color:var(--muted);font-size:13px;line-height:1.7}
+.gift-button{display:inline-flex;flex-direction:column;align-items:center;gap:12px;border:0;background:none;cursor:pointer;margin:24px auto 0;padding:10px 20px;min-height:120px}
+.gift-box{font-size:76px;display:block;filter:drop-shadow(0 12px 18px #08060c66);transform-origin:50% 85%;transition:transform .35s}
+.gift-button:hover .gift-box{transform:translateY(-7px) rotate(-7deg) scale(1.06)}
+.gift-action{font:10px var(--mono);letter-spacing:.14em;color:var(--gold);border-bottom:1px solid rgba(230,201,154,.4);padding-bottom:8px}.gift-action b{margin-left:9px}
+.gift-reveal{max-height:0;opacity:0;overflow:hidden;transform:translateY(12px);transition:max-height .7s ease,opacity .5s ease,transform .5s ease}
+.gift-reveal.open{max-height:260px;opacity:1;transform:none;margin-top:22px}
+.gift-kicker{font:10px var(--mono);letter-spacing:.18em;color:var(--rose)}
+.gift-message{font:italic 500 clamp(27px,4vw,38px)/1.2 var(--serif);margin:12px auto;max-width:490px}.gift-message em{color:var(--rose)}
+.gift-reveal p{color:var(--muted);font-size:13px;line-height:1.75;max-width:440px;margin:0 auto}
+.wrapped-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:30px;max-width:480px}
+.wrapped-stats>div{padding:13px 8px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.wrapped-stats strong{display:block;font:500 25px var(--serif);color:var(--gold);margin-bottom:5px}
+.wrapped-stats span{font:9px var(--mono);letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+.wrapped-footnote{font:8px var(--mono);letter-spacing:.11em;color:#897987;margin-top:12px}
+.envelope-intro{text-align:center;margin:0 auto 28px}.envelope-intro h2{font-size:clamp(34px,5vw,48px)}
+.envelope-button{margin-top:15px;border:1px solid rgba(230,201,154,.5);background:rgba(230,201,154,.07);color:var(--gold);padding:13px 18px;min-height:46px;font:10px var(--mono);letter-spacing:.12em;cursor:pointer;transition:background .25s,transform .25s}
+.envelope-button:hover{background:rgba(230,201,154,.16);transform:translateY(-2px)}
+.envelope-button span{font-size:15px;vertical-align:-1px;margin-right:8px}
+.letter{transition:opacity .65s ease,transform .65s ease,filter .65s ease}
+.letter.is-sealed{opacity:0;filter:blur(5px);transform:translateY(18px) rotate(-.7deg);pointer-events:none;height:0;overflow:hidden;padding-top:0;padding-bottom:0}
+.letter.is-open{opacity:1;filter:none;transform:rotate(-.7deg);height:auto;overflow:visible;padding-top:clamp(30px,7vw,76px);padding-bottom:clamp(30px,7vw,76px);pointer-events:auto}
+.letter-seal{font:9px var(--mono);letter-spacing:.14em;color:#967d83;margin-bottom:18px}
+
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:translateY(0)}.modal{position:fixed;inset:0;background:rgba(9,6,12,.8);backdrop-filter:blur(12px);display:grid;place-items:center;padding:20px;z-index:50;opacity:0;pointer-events:none;transition:opacity .3s}.modal.open{opacity:1;pointer-events:auto}.modal-card{max-width:520px;width:100%;background:#eee1d2;color:#352a31;padding:45px;text-align:center;transform:translateY(15px) scale(.97);transition:transform .3s;position:relative}.modal.open .modal-card{transform:translateY(0) scale(1)}.modal-card .big{font:500 48px var(--serif);margin:10px}.modal-card p{line-height:1.8;color:#65545d}.close{border:0;background:none;color:#88596b;cursor:pointer;font:11px var(--mono);letter-spacing:.1em;margin-top:18px}
 .confetti{position:fixed;top:-20px;width:7px;height:12px;z-index:60;pointer-events:none;animation:fall 3.5s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
 @media(max-width:760px){.topbar nav{gap:13px}.topbar nav a{font-size:9px}.brand{font-size:9px}.stamp{top:19%;right:8%;font-size:8px}.note-grid{grid-template-columns:1fr}.note{min-height:175px}.wrapped{grid-template-columns:1fr;gap:42px;text-align:center}.age-text{margin:auto}.vinyl{width:230px}.manami{grid-template-columns:1fr}.seal{width:90px;height:90px}.section{padding-top:85px;padding-bottom:85px}.section-head{margin-bottom:32px}.letter{transform:none}.letter p{font-size:14px}.hero:before{width:90vw}.hero:after{width:105vw}.pullquote:before{left:8%}.pullquote:after{right:8%}}
 @media(max-width:420px){.topbar{padding:17px 15px}.topbar nav{gap:9px}.topbar nav a{font-size:8px;letter-spacing:.06em}.brand{font-size:8px;letter-spacing:.1em}.stamp{top:17%;right:5%;padding:7px;font-size:7px}.hero h1{font-size:76px}}
 
 /* Phone-first finishing: generous tap targets, clean spacing and lighter effects. */
+@media(max-width:600px){
+  .gift-section{padding:60px 18px 68px}
+  .gift-inner{padding:36px 18px}
+  .gift-box{font-size:68px}
+  .wrapped-stats{gap:6px;margin-top:24px}
+  .wrapped-stats>div{padding:11px 5px}
+  .wrapped-stats strong{font-size:22px}
+  .wrapped-stats span{font-size:8px;line-height:1.4}
+  .envelope-intro{margin-bottom:23px}
+  .letter.is-open{padding:34px 25px}
+  .letter.is-open:before{inset:8px}
+}
 @media(max-width:600px){
   html{scroll-padding-top:68px}
   .topbar{padding:13px 15px;gap:10px;min-height:54px}
@@ -112,6 +153,21 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}.grain{po
 <div class="hero-inner"><div class="eyebrow">TODAY’S MAIN EVENT</div><h1>Rai<em>.</em></h1><p class="hero-copy">Some people make the world a little less ordinary just by being in it. This page is a small attempt to explain that one person is you.</p></div>
 <div class="scroll-cue">there's more, obviously</div>
 </section>
+<section class="gift-section" aria-label="A birthday surprise">
+  <div class="gift-inner reveal">
+    <div class="eyebrow">A LITTLE SOMETHING BEFORE YOU CONTINUE</div>
+    <h2>There's a gift with your name on it.</h2>
+    <p>Obviously, it comes with a condition: you have to open it yourself.</p>
+    <button class="gift-button" id="gift-button" aria-expanded="false" aria-controls="gift-reveal">
+      <span class="gift-box" aria-hidden="true">🎁</span><span class="gift-action">UNWRAP YOUR SURPRISE <b>↗</b></span>
+    </button>
+    <div class="gift-reveal" id="gift-reveal" aria-live="polite">
+      <div class="gift-kicker">SURPRISE UNLOCKED</div>
+      <div class="gift-message">One whole year of being unapologetically, wonderfully <em>you.</em></div>
+      <p>May it come with excellent food, ridiculous laughs, unexpected wins and absolutely zero boring conversations.</p>
+    </div>
+  </div>
+</section>
 <div class="rule"></div>
 <section class="section" id="notes"><div class="wrap">
 <div class="section-head reveal"><span class="number">01 / THE SUBJECT</span><h2>The Rai phenomenon.</h2></div>
@@ -124,7 +180,13 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}.grain{po
 <div class="rule"></div>
 <section class="section" id="wrapped"><div class="wrap wrapped">
 <div class="vinyl reveal" aria-label="Decorative vinyl record"></div>
-<div class="reveal"><div class="age-label">The completely legitimate Rai listening report</div><div class="age-number">82</div><div class="age-caption">Listening age. EIGHTY-TWO.</div><p class="age-text">Spotify Wrapped really looked at your music taste and decided you have already lived several lifetimes. We respect the wisdom. We fear the playlist. We will not be taking questions.</p><span class="age-sticker">GRANDMA ENERGY / PREMIUM TIER</span></div>
+<div class="reveal"><div class="age-label">The completely legitimate Rai listening report</div><div class="age-number">82</div><div class="age-caption">Listening age. EIGHTY-TWO.</div><p class="age-text">Spotify Wrapped really looked at your music taste and decided you have already lived several lifetimes. We respect the wisdom. We fear the playlist. We will not be taking questions.</p><span class="age-sticker">GRANDMA ENERGY / PREMIUM TIER</span>
+<div class="wrapped-stats" aria-label="Rai Wrapped bonus statistics">
+  <div><strong>∞</strong><span>random conversations</span></div>
+  <div><strong>100%</strong><span>dustu-certified</span></div>
+  <div><strong>0</strong><span>boring moments (allegedly)</span></div>
+</div>
+<div class="wrapped-footnote">UNOFFICIAL DATA · EXTREMELY QUESTIONABLE METHODOLOGY</div></div>
 </div></section>
 <div class="rule"></div>
 <section class="section"><div class="wrap">
@@ -132,7 +194,10 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}.grain{po
 </div></section>
 <section class="pullquote reveal"><p>“You make conversations feel like somewhere worth staying.”</p><span>one of the things worth celebrating</span></section>
 <div class="rule"></div>
-<section class="section" id="letter"><div class="letter-wrap reveal"><div class="letter">
+<section class="section" id="letter"><div class="letter-wrap reveal">
+<div class="envelope-intro"><div class="eyebrow">SEALED WITH A LITTLE BIT OF CHAOS</div><h2>A note, just for you.</h2><p>Tap the envelope. Yes, actually tap it.</p>
+<button class="envelope-button" id="envelope-button" aria-expanded="false" aria-controls="birthday-letter"><span aria-hidden="true">✉</span> OPEN YOUR LETTER</button></div>
+<div class="letter is-sealed" id="birthday-letter"><div class="letter-seal">FOR RAI · OPEN WHEN READY</div>
 <div class="to">Dear Rai,</div><h2>On being you.</h2>
 <p>Happy birthday, you absolute menace.</p>
 <p>I hope you know that your personality is genuinely one of your best things. You have a way of making conversations interesting and making even the most random topics feel worth talking about. That kind of presence is rare, and I hope you never underestimate it.</p>
@@ -174,6 +239,12 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}.grain{po
   document.querySelectorAll('.note').forEach(card=>card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--card-x',(e.clientX-r.left)+'px');card.style.setProperty('--card-y',(e.clientY-r.top)+'px')}));
   const modal=document.getElementById('modal');
   document.getElementById('toast').addEventListener('click',()=>{modal.classList.add('open');celebrate()});
+
+  const giftButton=document.getElementById('gift-button'),giftReveal=document.getElementById('gift-reveal');
+  giftButton.addEventListener('click',()=>{const opened=giftReveal.classList.toggle('open');giftButton.setAttribute('aria-expanded',String(opened));giftButton.querySelector('.gift-action').innerHTML=opened?'SURPRISE DELIVERED ✓':'UNWRAP YOUR SURPRISE <b>↗</b>';if(opened)celebrate()});
+  const envelopeButton=document.getElementById('envelope-button'),birthdayLetter=document.getElementById('birthday-letter');
+  envelopeButton.addEventListener('click',()=>{const opened=birthdayLetter.classList.toggle('is-open');birthdayLetter.classList.toggle('is-sealed',!opened);envelopeButton.setAttribute('aria-expanded',String(opened));envelopeButton.innerHTML=opened?'✉ CLOSE THE LETTER':'✉ OPEN YOUR LETTER';if(opened){birthdayLetter.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});celebrate()}});
+
   document.getElementById('close').addEventListener('click',()=>modal.classList.remove('open'));
   modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
